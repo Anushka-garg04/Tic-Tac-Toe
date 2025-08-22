@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic tac toe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Tic Tac Toe</h1>
+        <div class="scoreboard" id="scoreboard">
+            <div class="score" id="score-x">X: <span id="score-x-value">0</span> (<span id="name-x">Player X</span>)</div>
+            <div class="score" id="score-o">O: <span id="score-o-value">0</span> (<span id="name-o">Player O</span>)</div>
+        </div>
+        <div id="status" class="status" aria-live="polite">Press Start to play</div>
+        <div id="gameArea">
+        <div id="gridBoard" class="grid" role="grid" aria-label="Tic Tac Toe board">
+            <div class="row">
+                <div onclick="handleclick(this)" onkeydown="handleKey(event, this)" tabindex="0" id="0" class="col bt bl" role="button" aria-label="Cell 1"></div>
+                <div onclick="handleclick(this)" onkeydown="handleKey(event, this)" tabindex="0" id="1" class="col bt" role="button" aria-label="Cell 2"></div>
+                <div onclick="handleclick(this)" onkeydown="handleKey(event, this)" tabindex="0" id="2" class="col bt br" role="button" aria-label="Cell 3"></div>
+            </div>
+            <div class="row">
+                <div onclick="handleclick(this)" onkeydown="handleKey(event, this)" tabindex="0" id="3" class="col bl" role="button" aria-label="Cell 4"></div>
+                <div onclick="handleclick(this)" onkeydown="handleKey(event, this)" tabindex="0" id="4" class="col" role="button" aria-label="Cell 5"></div>
+                <div onclick="handleclick(this)" onkeydown="handleKey(event, this)" tabindex="0" id="5" class="col br" role="button" aria-label="Cell 6"></div>
+            </div>
+            <div class="row">
+                <div onclick="handleclick(this)" onkeydown="handleKey(event, this)" tabindex="0" id="6" class="col bl bb" role="button" aria-label="Cell 7"></div>
+                <div onclick="handleclick(this)" onkeydown="handleKey(event, this)" tabindex="0" id="7" class="col bb" role="button" aria-label="Cell 8"></div>
+                <div onclick="handleclick(this)" onkeydown="handleKey(event, this)" tabindex="0" id="8" class="col br bb" role="button" aria-label="Cell 9"></div>
+            </div>
+        </div>
+        <button id="btn-reset" class="reset" onclick="resetGame()" tabindex="0" aria-label="Reset game">Reset</button>
+        </div>
+    </div>
+    
+    <!-- Start Panel (no overlay) -->
+    <div id="startPanel" class="panel">
+        <div class="modal">
+            <h2>Start Game</h2>
+            <div class="form">
+                <label>Player X Name
+                    <input id="input-name-x" type="text" placeholder="Player X" />
+                </label>
+                <label>Player O Name
+                    <input id="input-name-o" type="text" placeholder="Player O" />
+                </label>
+            </div>
+            <div class="actions">
+                <button class="reset" onclick="startGame()">Start</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Panel (no overlay) -->
+    <div id="resultPanel" class="panel hidden">
+        <div class="modal">
+            <h2 id="resultText">Result</h2>
+            <div class="actions">
+                <button class="reset" onclick="playAgain()">Play Again</button>
+                <button class="reset" onclick="endSession()">End</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
